@@ -351,3 +351,340 @@ h3 {
   }
 
 }
+
+/* ========================================
+   PAGINA INFO E LUOGHI
+======================================== */
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.info-card {
+  min-width: 0;
+  padding: 1.5rem;
+  border: 1px solid var(--colore-bordo);
+  border-radius: 0.5rem;
+  background: var(--colore-sfondo-schede);
+}
+
+.info-card h3 {
+  color: var(--colore-primario);
+}
+
+.info-card p:last-child {
+  margin-bottom: 0;
+}
+
+
+/* ========================================
+   NAVIGAZIONE RESPONSIVE
+======================================== */
+
+.site-header .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-top: 0;
+}
+
+nav a {
+  margin-right: 0;
+}
+
+
+/* ========================================
+   RESPONSIVE TABLET
+======================================== */
+
+@media (max-width: 767px) {
+  .info-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .event-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ========================================
+   RESPONSIVE SMARTPHONE
+======================================== */
+
+@media (max-width: 480px) {
+  .site-header .container {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  nav {
+    gap: 0.5rem 1rem;
+  }
+
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 12vw, 3.5rem);
+    overflow-wrap: break-word;
+  }
+
+  h2 {
+    font-size: 1.8rem;
+  }
+
+  .lead {
+    font-size: 1.1rem;
+  }
+
+  .container {
+    width: 90%;
+  }
+
+  .info-card {
+    padding: 1.1rem;
+  }
+}
+
+
+/* ========================================
+   CAROSELLO SWIPER - LUOGHI
+======================================== */
+
+.luoghi-slider {
+  width: 100%;
+  max-width: 54rem;
+  margin: 2rem auto 0;
+  min-width: 0;
+}
+
+.luoghi-swiper {
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--colore-bordo);
+  border-radius: 0.75rem;
+  background: var(--colore-sfondo-schede);
+}
+
+.luoghi-swiper .swiper-slide {
+  width: 100%;
+  min-width: 0;
+}
+
+.luogo-card {
+  margin: 0;
+  width: 100%;
+}
+
+.luogo-card img {
+  display: block;
+  width: 100%;
+  height: 25rem;
+  object-fit: cover;
+}
+
+.luogo-card figcaption {
+  padding: 1.5rem;
+  background: var(--colore-sfondo-schede);
+}
+
+.luogo-card figcaption h3 {
+  margin-top: 0.5rem;
+  color: var(--colore-primario);
+}
+
+.luogo-card figcaption p:last-child {
+  margin-bottom: 0;
+  color: var(--colore-testo);
+}
+
+
+/* ========================================
+   PULSANTI CAROSELLO
+======================================== */
+
+.luoghi-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.luoghi-controls button {
+  padding: 0.8rem 1.2rem;
+  border: 1px solid var(--colore-primario);
+  border-radius: 0.35rem;
+  background: var(--colore-primario);
+  color: var(--colore-sfondo);
+  font-family: var(--font-testo);
+  font-size: 0.9rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.luoghi-controls button:hover:not(:disabled) {
+  background: var(--colore-primario-scuro);
+}
+
+.luoghi-controls button:focus-visible {
+  outline: 3px solid var(--colore-testo);
+  outline-offset: 3px;
+}
+
+.luoghi-controls button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+
+/* ========================================
+   RESPONSIVE CAROSELLO
+======================================== */
+
+@media (max-width: 767px) {
+
+  .luoghi-slider {
+    width: 100%;
+  }
+
+  .luogo-card img {
+    height: 20rem;
+  }
+
+  .luogo-card figcaption {
+    padding: 1.25rem;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .luogo-card img {
+    height: 14rem;
+  }
+
+  .luogo-card figcaption {
+    padding: 1rem;
+  }
+
+  .luogo-card figcaption h3 {
+    font-size: 1.4rem;
+  }
+
+  .luoghi-controls {
+    gap: 0.5rem;
+  }
+
+  .luoghi-controls button {
+    flex: 1;
+    padding: 0.75rem 0.4rem;
+    font-size: 0.8rem;
+  }
+
+}
+
+/* MAPPA E SEDI */
+
+.mappa-section,
+.sedi-section {
+  margin-top: 70px;
+}
+
+.mappa-container {
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid #68458B;
+  border-radius: 12px;
+}
+
+.mappa-container iframe {
+  display: block;
+  width: 100%;
+  height: 450px;
+  border: 0;
+}
+
+.mappa-fullscreen {
+  margin-top: 12px;
+}
+
+.mappa-fullscreen a,
+.sede a {
+  color: #EFFF00;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.sedi-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 25px;
+}
+
+.sede {
+  padding: 24px;
+  background: #492071;
+  border: 1px solid #68458B;
+  border-radius: 12px;
+  min-width: 0;
+}
+
+.sede h3 {
+  color: #EFFF00;
+  margin-top: 0;
+}
+
+.sede p {
+  color: #FFFDF5;
+  line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+  .sedi-list {
+    grid-template-columns: 1fr;
+  }
+
+  .mappa-container iframe {
+    height: 380px;
+  }
+}
+
+/* ACCESSIBILITÀ E RESPONSIVE */
+
+button:focus-visible {
+  outline: 3px solid var(--colore-primario);
+  outline-offset: 4px;
+}
+
+/* IMMAGINI RESPONSIVE */
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* PREVENZIONE OVERFLOW DELLA MAPPA */
+
+.mappa-container {
+  max-width: 100%;
+}
+
+.mappa-container iframe {
+  max-width: 100%;
+}
