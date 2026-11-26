@@ -1,15 +1,4 @@
-
-/* ========================================
-   FONT GOOGLE
-======================================== */
-
 @import url('https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=DM+Sans:wght@400;500;600;700;800&display=swap');
-
-
-/* ========================================
-   COLORI E VARIABILI
-======================================== */
-
 :root {
   --colore-primario: #EFFF00;
   --colore-primario-scuro: #D6E600;
@@ -18,20 +7,12 @@
   --colore-testo: #FFFDF5;
   --colore-secondario: #D4CCDF;
   --colore-bordo: #68458B;
-
   --font-testo: 'DM Sans', sans-serif;
   --font-titoli: 'Bowlby One SC', sans-serif;
 }
-
-
-/* ========================================
-   IMPOSTAZIONI GENERALI
-======================================== */
-
 * {
   box-sizing: border-box;
 }
-
 body {
   margin: 0;
   background: var(--colore-sfondo);
@@ -40,46 +21,25 @@ body {
   font-size: 1rem;
   line-height: 1.6;
 }
-
-
-/* ========================================
-   COLLEGAMENTI
-======================================== */
-
 a {
   color: var(--colore-primario);
 }
-
 a:hover {
   text-decoration-thickness: 3px;
 }
-
 a:focus-visible {
   outline: 3px solid var(--colore-primario);
   outline-offset: 4px;
 }
-
-
-/* ========================================
-   CONTENITORE
-======================================== */
-
 .container {
   width: 92%;
   max-width: 68rem;
   margin: 0 auto;
 }
-
-
-/* ========================================
-   HEADER E LOGO
-======================================== */
-
 .site-header {
   padding: 1.25rem 0;
   border-bottom: 4px solid var(--colore-primario);
 }
-
 .brand {
   display: inline-block;
   color: var(--colore-primario);
@@ -89,7 +49,6 @@ a:focus-visible {
   line-height: 1.2;
   text-decoration: none;
 }
-
 .brand span {
   display: block;
   margin-top: 0.25rem;
@@ -98,16 +57,9 @@ a:focus-visible {
   font-size: 0.875rem;
   font-weight: normal;
 }
-
-
-/* ========================================
-   NAVIGAZIONE
-======================================== */
-
 nav {
   margin-top: 1rem;
 }
-
 nav a {
   display: inline-block;
   margin-right: 1rem;
@@ -115,25 +67,16 @@ nav a {
   color: var(--colore-testo);
   text-decoration: none;
 }
-
 nav a:hover {
   color: var(--colore-primario);
 }
-
 nav a[aria-current="page"] {
   color: var(--colore-primario);
   font-weight: bold;
 }
-
-
-/* ========================================
-   INTRODUZIONE
-======================================== */
-
 .intro {
   padding: 3rem 0 1rem;
 }
-
 .eyebrow,
 .event-meta {
   color: var(--colore-secondario);
@@ -142,12 +85,6 @@ nav a[aria-current="page"] {
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
-
-
-/* ========================================
-   TIPOGRAFIA
-======================================== */
-
 h1,
 h2,
 h3 {
@@ -156,7 +93,6 @@ h3 {
   line-height: 1.05;
   color: var(--colore-primario);
 }
-
 h1 {
   max-width: 18ch;
   margin: 0.75rem 0 1.25rem;
@@ -165,33 +101,23 @@ h1 {
   letter-spacing: 0.01em;
   text-transform: uppercase;
 }
-
 h2 {
   font-size: 2.5rem;
   text-transform: uppercase;
 }
-
 h3 {
   margin: 0.5rem 0 0.75rem;
   font-size: 1.7rem;
 }
-
 .lead {
   max-width: 48ch;
   color: var(--colore-testo);
   font-size: 1.25rem;
 }
-
 .reading-text {
   max-width: 65ch;
   color: var(--colore-testo);
 }
-
-
-/* ========================================
-   PULSANTI
-======================================== */
-
 .button-link {
   display: inline-block;
   margin-top: 1rem;
@@ -203,21 +129,13 @@ h3 {
   text-decoration: none;
   letter-spacing: 0.04em;
 }
-
 .button-link:hover {
   background: var(--colore-primario-scuro);
   color: var(--colore-sfondo);
 }
-
-
-/* ========================================
-   SEZIONI CONTENUTO
-======================================== */
-
 .content-section {
   margin: 2rem 0 3rem;
 }
-
 .festival-image {
   display: block;
   width: 100%;
@@ -226,37 +144,18 @@ h3 {
   margin-top: 1.5rem;
   border-radius: 0.75rem;
 }
-
-
-/* ========================================
-   LUOGHI DEL FESTIVAL
-======================================== */
-
 .venues {
   padding-left: 1.25rem;
   color: var(--colore-testo);
 }
-
 .venues li {
   margin-bottom: 0.5rem;
 }
-
-
-/* ========================================
-   GRIGLIA EVENTI
-======================================== */
-
 .event-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: 1fr;
   gap: 1.5rem;
 }
-
-
-/* ========================================
-   SCHEDE EVENTI
-======================================== */
-
 .event-card {
   margin-bottom: 1.5rem;
   overflow: hidden;
@@ -264,52 +163,34 @@ h3 {
   border-radius: 0.5rem;
   background: var(--colore-sfondo-schede);
 }
-
 .event-card img {
   display: block;
   width: 100%;
   height: auto;
 }
-
 .event-body {
   padding: 1.25rem;
 }
-
 .event-body h3 {
   color: var(--colore-primario);
 }
-
 .event-body p {
   color: var(--colore-testo);
 }
-
 .event-body p:last-child {
   margin-bottom: 0;
 }
-
 .event-place {
   color: var(--colore-secondario);
   font-size: 0.875rem;
   font-weight: 600;
 }
-
-
-/* ========================================
-   FOOTER
-======================================== */
-
 .site-footer {
   padding: 1.25rem 0;
   border-top: 1px solid var(--colore-bordo);
   color: var(--colore-secondario);
   font-size: 0.875rem;
 }
-
-
-/* ========================================
-   ACCESSIBILITÀ
-======================================== */
-
 .skip-link {
   position: absolute;
   top: -6rem;
@@ -318,51 +199,32 @@ h3 {
   background: var(--colore-primario);
   color: var(--colore-sfondo);
 }
-
 .skip-link:focus {
   top: 1rem;
 }
-
-
-/* ========================================
-   VERSIONE MOBILE
-======================================== */
-
 @media (max-width: 599px) {
-
   .event-grid {
     grid-template-columns: 1fr;
   }
-
   h1 {
     font-size: 3.5rem;
   }
-
   h2 {
     font-size: 2rem;
   }
-
   .container {
     width: 90%;
   }
-
   nav a {
     margin-right: 0.6rem;
   }
-
 }
-
-/* ========================================
-   PAGINA INFO E LUOGHI
-======================================== */
-
 .info-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.5rem;
   margin-top: 1.5rem;
 }
-
 .info-card {
   min-width: 0;
   padding: 1.5rem;
@@ -370,20 +232,12 @@ h3 {
   border-radius: 0.5rem;
   background: var(--colore-sfondo-schede);
 }
-
 .info-card h3 {
   color: var(--colore-primario);
 }
-
 .info-card p:last-child {
   margin-bottom: 0;
 }
-
-
-/* ========================================
-   NAVIGAZIONE RESPONSIVE
-======================================== */
-
 .site-header .container {
   display: flex;
   flex-wrap: wrap;
@@ -391,86 +245,54 @@ h3 {
   justify-content: space-between;
   gap: 1rem;
 }
-
 nav {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem 1rem;
   margin-top: 0;
 }
-
 nav a {
   margin-right: 0;
 }
-
-
-/* ========================================
-   RESPONSIVE TABLET
-======================================== */
-
 @media (max-width: 767px) {
   .info-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
-  .event-grid {
-    grid-template-columns: 1fr;
-  }
 }
-
-
-/* ========================================
-   RESPONSIVE SMARTPHONE
-======================================== */
-
 @media (max-width: 480px) {
   .site-header .container {
     align-items: flex-start;
     flex-direction: column;
   }
-
   nav {
     gap: 0.5rem 1rem;
   }
-
   .info-grid {
     grid-template-columns: 1fr;
   }
-
   h1 {
     font-size: clamp(2.5rem, 12vw, 3.5rem);
     overflow-wrap: break-word;
   }
-
   h2 {
     font-size: 1.8rem;
   }
-
   .lead {
     font-size: 1.1rem;
   }
-
   .container {
     width: 90%;
   }
-
   .info-card {
     padding: 1.1rem;
   }
 }
-
-
-/* ========================================
-   CAROSELLO SWIPER - LUOGHI
-======================================== */
-
 .luoghi-slider {
   width: 100%;
   max-width: 54rem;
   margin: 2rem auto 0;
   min-width: 0;
 }
-
 .luoghi-swiper {
   width: 100%;
   overflow: hidden;
@@ -478,44 +300,32 @@ nav a {
   border-radius: 0.75rem;
   background: var(--colore-sfondo-schede);
 }
-
 .luoghi-swiper .swiper-slide {
   width: 100%;
   min-width: 0;
 }
-
 .luogo-card {
   margin: 0;
   width: 100%;
 }
-
 .luogo-card img {
   display: block;
   width: 100%;
   height: 25rem;
   object-fit: cover;
 }
-
 .luogo-card figcaption {
   padding: 1.5rem;
   background: var(--colore-sfondo-schede);
 }
-
 .luogo-card figcaption h3 {
   margin-top: 0.5rem;
   color: var(--colore-primario);
 }
-
 .luogo-card figcaption p:last-child {
   margin-bottom: 0;
   color: var(--colore-testo);
 }
-
-
-/* ========================================
-   PULSANTI CAROSELLO
-======================================== */
-
 .luoghi-controls {
   display: flex;
   justify-content: space-between;
@@ -523,7 +333,6 @@ nav a {
   gap: 1rem;
   margin-top: 1rem;
 }
-
 .luoghi-controls button {
   padding: 0.8rem 1.2rem;
   border: 1px solid var(--colore-primario);
@@ -536,107 +345,78 @@ nav a {
   cursor: pointer;
   transition: background 0.2s ease, color 0.2s ease;
 }
-
 .luoghi-controls button:hover:not(:disabled) {
   background: var(--colore-primario-scuro);
 }
-
 .luoghi-controls button:focus-visible {
   outline: 3px solid var(--colore-testo);
   outline-offset: 3px;
 }
-
 .luoghi-controls button:disabled {
   opacity: 0.4;
   cursor: not-allowed;
 }
-
-
-/* ========================================
-   RESPONSIVE CAROSELLO
-======================================== */
-
 @media (max-width: 767px) {
-
   .luoghi-slider {
     width: 100%;
   }
-
   .luogo-card img {
     height: 20rem;
   }
-
   .luogo-card figcaption {
     padding: 1.25rem;
   }
-
 }
-
 @media (max-width: 480px) {
-
   .luogo-card img {
     height: 14rem;
   }
-
   .luogo-card figcaption {
     padding: 1rem;
   }
-
   .luogo-card figcaption h3 {
     font-size: 1.4rem;
   }
-
   .luoghi-controls {
     gap: 0.5rem;
   }
-
   .luoghi-controls button {
     flex: 1;
     padding: 0.75rem 0.4rem;
     font-size: 0.8rem;
   }
-
 }
-
-/* MAPPA E SEDI */
-
 .mappa-section,
 .sedi-section {
   margin-top: 70px;
 }
-
 .mappa-container {
   width: 100%;
   overflow: hidden;
   border: 1px solid #68458B;
   border-radius: 12px;
 }
-
 .mappa-container iframe {
   display: block;
   width: 100%;
   height: 450px;
   border: 0;
 }
-
 .mappa-fullscreen {
   margin-top: 12px;
 }
-
 .mappa-fullscreen a,
 .sede a {
   color: #EFFF00;
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-
 .sedi-list {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
   margin-top: 25px;
 }
-
 .sede {
   padding: 24px;
   background: #492071;
@@ -644,54 +424,36 @@ nav a {
   border-radius: 12px;
   min-width: 0;
 }
-
 .sede h3 {
   color: #EFFF00;
   margin-top: 0;
 }
-
 .sede p {
   color: #FFFDF5;
   line-height: 1.5;
 }
-
 @media (max-width: 768px) {
   .sedi-list {
     grid-template-columns: 1fr;
   }
-
   .mappa-container iframe {
     height: 380px;
   }
 }
-
-/* ACCESSIBILITÀ E RESPONSIVE */
-
 button:focus-visible {
   outline: 3px solid var(--colore-primario);
   outline-offset: 4px;
 }
-
-/* IMMAGINI RESPONSIVE */
-
 img {
   max-width: 100%;
   height: auto;
 }
-
-/* PREVENZIONE OVERFLOW DELLA MAPPA */
-
 .mappa-container {
   max-width: 100%;
 }
-
 .mappa-container iframe {
   max-width: 100%;
 }
-
-/* NAVIGAZIONE RESPONSIVE - DISPOSIZIONE LINK */
-
-/* Da 600px in su: collegamenti in riga */
 .site-header nav {
   display: flex;
   flex-direction: row;
@@ -700,59 +462,42 @@ img {
   gap: 0.5rem 1.25rem;
   min-width: 0;
 }
-
 .site-header nav a {
   display: inline-block;
   margin: 0;
   padding: 0.35rem 0;
   overflow-wrap: break-word;
 }
-
-/* Sotto 600px: collegamenti in colonna */
 @media (max-width: 599px) {
-
   .site-header .container {
     align-items: flex-start;
     flex-direction: column;
   }
-
   .site-header nav {
     width: 100%;
     flex-direction: column;
     align-items: flex-start;
     gap: 0.25rem;
   }
-
   .site-header nav a {
     display: block;
     width: 100%;
     padding: 0.45rem 0;
   }
 }
-
-/* ========================================
-   INTESTAZIONE STICKY
-======================================== */
-
 .site-header {
   position: sticky;
   top: 0;
   z-index: 1000;
-
   background: var(--colore-sfondo);
   padding: 1rem 0;
-
   border-bottom: 4px solid var(--colore-primario);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
 }
-
-/* Mantiene leggibili logo e navigazione */
 .site-header .container {
   position: relative;
   gap: 0.75rem 1rem;
 }
-
-/* Menu in riga da 600px in su */
 .site-header nav {
   display: flex;
   flex-direction: row;
@@ -761,34 +506,203 @@ img {
   gap: 0.5rem 1rem;
   margin: 0;
 }
-
 .site-header nav a {
   padding: 0.35rem 0;
   margin: 0;
 }
-
-/* Menu in colonna sotto i 600px */
 @media (max-width: 599px) {
   .site-header {
     padding: 0.75rem 0;
   }
-
   .site-header .container {
     align-items: flex-start;
     flex-direction: column;
     gap: 0.5rem;
   }
-
   .site-header nav {
     width: 100%;
     flex-direction: column;
     align-items: flex-start;
     gap: 0.2rem;
   }
-
   .site-header nav a {
     display: block;
     width: 100%;
     padding: 0.3rem 0;
+  }
+}
+.meteo-section {
+  margin-top: 3rem;
+}
+.meteo-card {
+  padding: 1.5rem;
+  margin-top: 1.25rem;
+  background: #492071;
+  border: 1px solid #68458B;
+  border-radius: 12px;
+  color: #FFFDF5;
+}
+.meteo-card[aria-live] {
+  min-width: 0;
+}
+.meteo-dati[hidden] {
+  display: none;
+}
+.meteo-principale {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.meteo-icona {
+  font-size: 3rem;
+}
+.meteo-temperatura {
+  margin: 0;
+  color: #EFFF00;
+  font-family: var(--font-titoli);
+  font-size: clamp(2rem, 6vw, 3rem);
+}
+.meteo-condizione {
+  margin-top: 0.5rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.meteo-dettagli {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  margin-top: 1.25rem;
+  border-top: 1px solid #68458B;
+  padding-top: 1rem;
+}
+.meteo-dettagli p {
+  margin: 0;
+}
+.meteo-dettagli strong {
+  color: #EFFF00;
+}
+.meteo-aggiornamento {
+  margin: 1rem 0 0;
+  color: #D4CCDF;
+  font-size: 0.85rem;
+}
+@media (max-width: 480px) {
+  .meteo-card {
+    padding: 1.1rem;
+  }
+  .meteo-dettagli {
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+}
+@media (min-width: 600px) {
+  .event-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .event-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.venue-gallery {
+  width: 100%;
+  max-width: 54rem;
+  min-width: 0;
+}
+.venue-swiper {
+  width: 100%;
+  overflow: hidden;
+}
+.venue-slide {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--colore-bordo);
+  border-radius: 0.75rem;
+  background: var(--colore-sfondo-schede);
+}
+.venue-slide img {
+  display: block;
+  width: 100%;
+  height: 25rem;
+  object-fit: cover;
+}
+.venue-slide figcaption {
+  padding: 1.5rem;
+  background: var(--colore-sfondo-schede);
+}
+.gallery-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.gallery-controls button {
+  padding: 0.8rem 1.2rem;
+  border: 1px solid var(--colore-primario);
+  border-radius: 0.35rem;
+  background: var(--colore-primario);
+  color: var(--colore-sfondo);
+  font-family: var(--font-testo);
+  font-weight: 800;
+  cursor: pointer;
+}
+.gallery-controls button:hover:not(:disabled) {
+  background: var(--colore-primario-scuro);
+}
+.gallery-controls button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.gallery-count {
+  margin: 0.75rem 0 0;
+  text-align: center;
+}
+.map-container {
+  margin: 1.5rem 0;
+  overflow: hidden;
+  border: 1px solid var(--colore-bordo);
+  border-radius: 0.75rem;
+}
+.map-container iframe {
+  display: block;
+  width: 100%;
+  height: 28rem;
+  border: 0;
+}
+.venue-addresses {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+.venue-address {
+  min-width: 0;
+  padding: 1.25rem;
+  border: 1px solid var(--colore-bordo);
+  border-radius: 0.75rem;
+  background: var(--colore-sfondo-schede);
+}
+@media (min-width: 768px) {
+  .venue-addresses {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 767px) {
+  .venue-slide img {
+    height: 20rem;
+  }
+}
+@media (max-width: 480px) {
+  .venue-slide img {
+    height: 14rem;
+  }
+  .gallery-controls {
+    gap: 0.5rem;
+  }
+  .gallery-controls button {
+    flex: 1;
+    padding: 0.75rem 0.4rem;
+    font-size: 0.8rem;
   }
 }

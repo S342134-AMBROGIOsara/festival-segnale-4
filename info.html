@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="it">
 <head>
@@ -6,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Info e luoghi — Segnale</title>
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
 
-  <!-- Swiper CSS 14.4.0 -->
+  <!-- Swiper CSS -->
   <link
     rel="stylesheet"
     href="https://cdn.jsdelivr.net/npm/swiper@14.4.0/swiper-bundle.min.css"
   >
 </head>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link href="https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
 
 <body>
   <a class="skip-link" href="#contenuto">Vai al contenuto</a>
@@ -26,8 +25,7 @@
   <header class="site-header">
     <div class="container">
       <a class="brand" href="index.html">
-        Segnale
-        <span>Festival di design</span>
+        Segnale<span>Festival di design</span>
       </a>
 
       <nav aria-label="Navigazione principale">
@@ -53,13 +51,14 @@
         Due giorni dedicati al design, alla comunicazione visiva
         e alla sperimentazione. Il festival si sviluppa in tre
         luoghi della città, ognuno dedicato a esperienze diverse.
+        Gli spazi immaginari di Segnale sono associati a tre sedi
+        reali del Politecnico di Torino.
       </p>
     </section>
 
     <!-- INFORMAZIONI UTILI -->
 
     <section class="content-section" aria-labelledby="titolo-informazioni">
-
       <h2 id="titolo-informazioni">Informazioni utili</h2>
 
       <div class="info-grid">
@@ -85,6 +84,39 @@
       </div>
     </section>
 
+    <!-- METEO A TORINO -->
+
+    
+<!-- METEO A TORINO -->
+<section class="meteo-section" aria-labelledby="titolo-meteo">
+  <p class="eyebrow">Aggiornamento in tempo reale</p>
+  <h2 id="titolo-meteo">Meteo a Torino adesso</h2>
+  <div class="meteo-card" id="meteo-card" aria-live="polite">
+    <p id="meteo-stato">Caricamento delle condizioni meteo...</p>
+    <div class="meteo-dati" id="meteo-dati" hidden>
+      <div class="meteo-principale">
+        <span class="meteo-icona" aria-hidden="true">🌡️</span>
+        <p class="meteo-temperatura" id="meteo-temperatura">--°C</p>
+      </div>
+      <div class="meteo-dettagli">
+        <p>
+          <strong>Vento:</strong>
+          <span id="meteo-vento">-- km/h</span>
+        </p>
+      </div>
+      <p class="meteo-aggiornamento" id="meteo-aggiornamento"></p>
+    </div>
+  </div>
+  <p class="reading-text">
+    Le condizioni mostrate si riferiscono al meteo attuale di Torino
+    e non costituiscono una previsione per le date del festival.
+    Dati meteo:
+    <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>,
+    licenza CC BY 4.0.
+  </p>
+</section>
+
+
     <!-- CAROSELLO LUOGHI -->
 
     <section class="content-section" aria-labelledby="titolo-luoghi">
@@ -97,50 +129,56 @@
         Scopri le tre sedi che ospitano gli appuntamenti di Segnale.
       </p>
 
-      <div class="luoghi-slider">
+      <div class="luoghi-slider venue-gallery">
 
-        <div class="swiper luoghi-swiper">
+        <div class="swiper luoghi-swiper venue-swiper">
 
           <div class="swiper-wrapper">
 
-            <!-- SLIDE 1 -->
+            <!-- SLIDE 1: OFFICINA NORD -->
 
             <div class="swiper-slide">
-              <figure class="luogo-card">
+              <figure class="luogo-card venue-slide">
 
                 <img
-                  src="assets/luoghi/mirafiori.jpg"
-                  alt="Edificio della sede del festival nel quartiere Mirafiori, a Torino"
+                  src="assets/luoghi/sede-centrale.jpg"
+                  alt="Facciata della sede centrale del Politecnico, con l’ingresso su corso Duca degli Abruzzi"
+                  width="1200"
+                  height="675"
                   loading="lazy"
                 >
 
                 <figcaption>
                   <p class="event-meta">01 · Prima sede</p>
-                  <h3>Mirafiori</h3>
+                  <h3>Officina Nord</h3>
                   <p>
-                    Una delle sedi del festival, dedicata agli incontri
-                    e alla scoperta di nuove idee.
+                    Sede centrale del Politecnico di Torino.
+                    Uno spazio dedicato agli incontri e alla scoperta
+                    di nuove idee.
                   </p>
                 </figcaption>
 
               </figure>
             </div>
 
-            <!-- SLIDE 2 -->
+            <!-- SLIDE 2: SPAZIO FORMA -->
 
             <div class="swiper-slide">
-              <figure class="luogo-card">
+              <figure class="luogo-card venue-slide">
 
                 <img
                   src="assets/luoghi/politecnico-valentino.jpg"
-                  alt="Edificio della sede del Politecnico al Valentino, a Torino"
+                  alt="Cortile d’onore della sede del Politecnico al Valentino, fra le due ali porticate e la facciata centrale"
+                  width="1200"
+                  height="675"
                   loading="lazy"
                 >
 
                 <figcaption>
                   <p class="event-meta">02 · Seconda sede</p>
-                  <h3>Politecnico — Valentino</h3>
+                  <h3>Spazio Forma</h3>
                   <p>
+                    Politecnico al Valentino.
                     Uno spazio dedicato alla sperimentazione,
                     alla creatività e al confronto.
                   </p>
@@ -149,23 +187,26 @@
               </figure>
             </div>
 
-            <!-- SLIDE 3 -->
+            <!-- SLIDE 3: CORTILE COMUNE -->
 
             <div class="swiper-slide">
-              <figure class="luogo-card">
+              <figure class="luogo-card venue-slide">
 
                 <img
-                  src="assets/luoghi/sede-centrale.jpg"
-                  alt="Edificio della sede centrale del Politecnico di Torino"
+                  src="assets/luoghi/mirafiori.jpg"
+                  alt="Centro del Design a Mirafiori: edificio vetrato illuminato sotto una grande struttura metallica rossa"
+                  width="1200"
+                  height="675"
                   loading="lazy"
                 >
 
                 <figcaption>
                   <p class="event-meta">03 · Terza sede</p>
-                  <h3>Sede centrale</h3>
+                  <h3>Cortile Comune</h3>
                   <p>
-                    Una sede del festival che ospita attività
-                    e momenti di condivisione.
+                    Sede di Mirafiori.
+                    Un luogo dedicato alle mostre, ai percorsi
+                    e ai progetti condivisi.
                   </p>
                 </figcaption>
 
@@ -177,10 +218,10 @@
 
         <!-- COMANDI DEL CAROSELLO -->
 
-        <div class="luoghi-controls">
+        <div class="luoghi-controls gallery-controls">
 
           <button
-            class="luoghi-prev"
+            class="luoghi-prev gallery-prev"
             type="button"
             aria-label="Mostra la sede precedente"
           >
@@ -188,7 +229,7 @@
           </button>
 
           <button
-            class="luoghi-next"
+            class="luoghi-next gallery-next"
             type="button"
             aria-label="Mostra la sede successiva"
           >
@@ -197,14 +238,16 @@
 
         </div>
 
+        <p class="gallery-count" aria-live="polite"></p>
+
       </div>
     </section>
 
     <!-- PARTECIPA -->
 
-    <section class="content-section">
+    <section class="content-section" aria-labelledby="titolo-partecipa">
 
-      <h2>Partecipa</h2>
+      <h2 id="titolo-partecipa">Partecipa</h2>
 
       <p class="reading-text">
         Esplora gli appuntamenti e scopri tutte le attività
@@ -217,20 +260,21 @@
 
     </section>
 
-    <p class="event-meta">
-      Festival, sedi ed eventi sono inventati per questa esercitazione.
-      Non rappresentano un evento reale.
-    </p>
-
     <!-- MAPPA DEL FESTIVAL -->
 
     <section class="mappa-section" aria-labelledby="mappa-title">
 
+      <p class="eyebrow">Come arrivare</p>
+
       <h2 id="mappa-title">La mappa del festival</h2>
 
-      <p>Scopri dove si trovano le tre sedi di Segnale a Torino.</p>
+      <p class="reading-text">
+        Scopri dove si trovano le tre sedi di Segnale a Torino.
+        Consulta la mappa complessiva oppure utilizza gli indirizzi
+        e i collegamenti alle indicazioni riportati qui sotto.
+      </p>
 
-      <div class="mappa-container">
+      <div class="mappa-container map-container">
         <iframe
           id="mappa-sedi"
           title="Mappa delle tre sedi di riferimento per il festival Segnale a Torino"
@@ -256,17 +300,19 @@
 
     <!-- ELENCO DELLE SEDI -->
 
-    <section class="sedi-section" aria-labelledby="sedi-title">
+    <section class="sedi-section venue-addresses" aria-labelledby="sedi-title">
 
       <h2 id="sedi-title">Le sedi del festival</h2>
 
       <div class="sedi-list">
 
-        <article class="sede">
+        <article class="sede venue-address">
           <h3>Sede centrale</h3>
+          <p class="event-meta">Officina Nord nel festival</p>
           <p>Corso Duca degli Abruzzi 24, Torino</p>
+
           <a
-            href="https://www.google.com/maps/dir/?api=1&destination=Corso+Duca+degli+Abruzzi+24%2C+Torino"
+            href="https://www.google.com/maps/dir/?api=1&amp;destination=Corso+Duca+degli+Abruzzi+24%2C+Torino"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -274,11 +320,13 @@
           </a>
         </article>
 
-        <article class="sede">
-          <h3>Politecnico — Valentino</h3>
+        <article class="sede venue-address">
+          <h3>Politecnico al Valentino</h3>
+          <p class="event-meta">Spazio Forma nel festival</p>
           <p>Viale Mattioli 39, Torino</p>
+
           <a
-            href="https://www.google.com/maps/dir/?api=1&destination=Viale+Mattioli+39%2C+Torino"
+            href="https://www.google.com/maps/dir/?api=1&amp;destination=Viale+Mattioli+39%2C+Torino"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -286,11 +334,13 @@
           </a>
         </article>
 
-        <article class="sede">
+        <article class="sede venue-address">
           <h3>Sede di Mirafiori</h3>
+          <p class="event-meta">Cortile Comune nel festival</p>
           <p>Corso Luigi Settembrini 178, Torino</p>
+
           <a
-            href="https://www.google.com/maps/dir/?api=1&destination=Corso+Luigi+Settembrini+178%2C+Torino"
+            href="https://www.google.com/maps/dir/?api=1&amp;destination=Corso+Luigi+Settembrini+178%2C+Torino"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -299,6 +349,13 @@
         </article>
 
       </div>
+
+      <p class="reading-text">
+        Il festival, gli eventi e l'uso delle sedi sono immaginari.
+        Le sedi reali sono utilizzate come riferimento per l'esercitazione;
+        il sito non annuncia un evento del Politecnico.
+      </p>
+
     </section>
 
   </main>
@@ -311,38 +368,65 @@
     </div>
   </footer>
 
-  <!-- Swiper JavaScript 14.4.0 -->
+  <!-- SWIPER JAVASCRIPT -->
 
   <script src="https://cdn.jsdelivr.net/npm/swiper@14.4.0/swiper-bundle.min.js"></script>
+  <script src="galleria.js"></script>
 
-  <!-- Inizializzazione carosello -->
+  <!-- METEO OPEN-METEO -->
 
   <script>
-    const luoghiSwiper = new Swiper('.luoghi-swiper', {
-      slidesPerView: 1,
-      spaceBetween: 20,
-      loop: false,
+  
+async function caricaMeteo() {
+  const stato = document.getElementById("meteo-stato");
+  const dati = document.getElementById("meteo-dati");
 
-      navigation: {
-        nextEl: '.luoghi-next',
-        prevEl: '.luoghi-prev',
-      },
+  const url = "https://api.open-meteo.com/v1/forecast?latitude=45.0703&longitude=7.6869&current=temperature_2m,wind_speed_10m&timezone=Europe%2FRome";
 
-      keyboard: {
-        enabled: true,
-        onlyInViewport: true,
-      },
+  try {
+    const risposta = await fetch(url);
 
-      a11y: {
-        enabled: true,
-        prevSlideMessage: 'Fotografia precedente',
-        nextSlideMessage: 'Fotografia successiva',
-      },
+    if (!risposta.ok) {
+      throw new Error("Errore nella richiesta meteo");
+    }
 
-      grabCursor: true,
-      watchOverflow: true,
-    });
-  </script>
+    const risultato = await risposta.json();
+    const meteo = risultato.current;
+
+    if (!meteo) {
+      throw new Error("Dati meteo non disponibili");
+    }
+
+    document.getElementById("meteo-temperatura").textContent =
+      Math.round(meteo.temperature_2m) + "°C";
+
+    document.getElementById("meteo-vento").textContent =
+      Math.round(meteo.wind_speed_10m) + " km/h";
+
+    const aggiornamento = new Date(meteo.time);
+
+    document.getElementById("meteo-aggiornamento").textContent =
+      "Ultimo aggiornamento: " +
+      aggiornamento.toLocaleString("it-IT", {
+        day: "2-digit",
+        month: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+
+    stato.hidden = true;
+    dati.hidden = false;
+
+  } catch (errore) {
+    stato.textContent =
+      "Meteo momentaneamente non disponibile. Riprova più tardi.";
+
+    console.error("Errore nel caricamento del meteo:", errore);
+  }
+}
+
+caricaMeteo();
+ </script>
 
 </body>
 </html>
