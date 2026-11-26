@@ -688,3 +688,107 @@ img {
 .mappa-container iframe {
   max-width: 100%;
 }
+
+/* NAVIGAZIONE RESPONSIVE - DISPOSIZIONE LINK */
+
+/* Da 600px in su: collegamenti in riga */
+.site-header nav {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  min-width: 0;
+}
+
+.site-header nav a {
+  display: inline-block;
+  margin: 0;
+  padding: 0.35rem 0;
+  overflow-wrap: break-word;
+}
+
+/* Sotto 600px: collegamenti in colonna */
+@media (max-width: 599px) {
+
+  .site-header .container {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .site-header nav {
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+
+  .site-header nav a {
+    display: block;
+    width: 100%;
+    padding: 0.45rem 0;
+  }
+}
+
+/* ========================================
+   INTESTAZIONE STICKY
+======================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  background: var(--colore-sfondo);
+  padding: 1rem 0;
+
+  border-bottom: 4px solid var(--colore-primario);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* Mantiene leggibili logo e navigazione */
+.site-header .container {
+  position: relative;
+  gap: 0.75rem 1rem;
+}
+
+/* Menu in riga da 600px in su */
+.site-header nav {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin: 0;
+}
+
+.site-header nav a {
+  padding: 0.35rem 0;
+  margin: 0;
+}
+
+/* Menu in colonna sotto i 600px */
+@media (max-width: 599px) {
+  .site-header {
+    padding: 0.75rem 0;
+  }
+
+  .site-header .container {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .site-header nav {
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+  }
+
+  .site-header nav a {
+    display: block;
+    width: 100%;
+    padding: 0.3rem 0;
+  }
+}
