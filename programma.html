@@ -12,12 +12,14 @@
 </head>
 <body>
   <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+
   <header class="site-header">
     <div class="container">
       <a class="brand" href="index.html">
         Segnale
         <span>Festival di design</span>
       </a>
+
       <nav aria-label="Navigazione principale">
         <a href="index.html">Home</a>
         <a href="programma.html" aria-current="page">Programma</a>
@@ -25,6 +27,7 @@
       </nav>
     </div>
   </header>
+
   <main id="contenuto" class="container">
     <section class="intro" aria-labelledby="titolo-programma">
       <p class="eyebrow">12–13 giugno · Torino · Festival immaginario</p>
@@ -38,6 +41,7 @@
         Scopri gli appuntamenti e i luoghi del festival.
       </p>
     </section>
+
     <section class="content-section" aria-labelledby="titolo-eventi">
       <h2 id="titolo-eventi">Gli appuntamenti</h2>
       <div class="event-grid" id="event-grid" aria-live="polite">
@@ -45,91 +49,223 @@
       </div>
     </section>
   </main>
+
   <footer class="site-footer">
     <div class="container">
       <p>Segnale · Progetto didattico · Festival immaginario</p>
     </div>
   </footer>
+
   <script>
+    // Collegamenti ai fogli Google pubblicati in formato CSV
+    const URL_EVENTI = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRqMavX15M-UdED7-Fe0DXlo2rt7Pt8SE6xFaYj6LjFKcwcH0O_AH7Svi0OHiHnrOPjOjFiZ_NfriVo/pub?gid=1668343231&single=true&output=csv";
+
+    const URL_SEDI = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRqMavX15M-UdED7-Fe0DXlo2rt7Pt8SE6xFaYj6LjFKcwcH0O_AH7Svi0OHiHnrOPjOjFiZ_NfriVo/pub?gid=1614693422&single=true&output=csv";
+
+
+    // Funzione per convertire il CSV in un array di oggetti
+    function leggiCSV(testo) {
+      const righe = [];
+      let riga = [];
+      let valore = "";
+      let virgolette = false;
+
+      // Rimuove eventuale carattere BOM iniziale
+      testo = testo.replace(/^\uFEFF/, "");
+
+      for (let i = 0; i < testo.length; i++) {
+        const carattere = testo[i];
+
+        if (carattere === '"') {
+          if (virgolette && testo[i + 1] === '"') {
+            valore += '"';
+            i++;
+          } else {
+            virgolette = !virgolette;
+          }
+        } else if (carattere === "," && !virgolette) {
+          riga.push(valore);
+          valore = "";
+        } else if (
+          (carattere === "\n" || carattere === "\r") &&
+          !virgolette
+        ) {
+          if (carattere === "\r" && testo[i + 1] === "\n") {
+            i++;
+          }
+
+          riga.push(valore);
+
+          if (riga.some(cella => cella.trim() !== "")) {
+            righe.push(riga);
+          }
+
+          riga = [];
+          valore = "";
+        } else {
+          valore += carattere;
+        }
+      }
+
+      if (valore !== "" || riga.length > 0) {
+        riga.push(valore);
+
+        if (riga.some(cella => cella.trim() !== "")) {
+          righe.push(riga);
+        }
+      }
+
+      const intestazioni = righe.shift().map(cella => cella.trim());
+
+      return righe.map(riga => {
+        const oggetto = {};
+
+        intestazioni.forEach((campo, indice) => {
+          oggetto[campo] = (riga[indice] || "").trim();
+        });
+
+        return oggetto;
+      });
+    }
+
+
+    // Caricamento degli eventi e delle sedi
     async function caricaEventi() {
       const contenitore = document.getElementById("event-grid");
+
       try {
+        // Recupera i dati dai due fogli Google
         const [rispostaEventi, rispostaSedi] = await Promise.all([
-          fetch("dati/eventi.json"),
-          fetch("dati/sedi.json")
+          fetch(URL_EVENTI),
+          fetch(URL_SEDI)
         ]);
+
         if (!rispostaEventi.ok || !rispostaSedi.ok) {
-          throw new Error("Impossibile caricare i file JSON");
+          throw new Error("Impossibile caricare i dati da Google Sheets");
         }
-        const eventi = await rispostaEventi.json();
-        const sedi = await rispostaSedi.json();
-        if (!Array.isArray(eventi) || !Array.isArray(sedi)) {
-          throw new Error("Formato dei dati non valido");
-        }
+
+        // Legge le risposte come testo CSV
+        const testoEventi = await rispostaEventi.text();
+        const testoSedi = await rispostaSedi.text();
+
+        // Converte i CSV in array di oggetti
+        const eventi = leggiCSV(testoEventi);
+        const sedi = leggiCSV(testoSedi);
+
+        if (!sedi.length) {
+  throw new Error("Non è stato possibile caricare le sedi");
+}
+
+if (eventi.length === 0) {
+  contenitore.textContent =
+    "Non ci sono appuntamenti disponibili.";
+  return;
+}
+
         contenitore.innerHTML = "";
+
         if (eventi.length === 0) {
-          contenitore.textContent = "Non ci sono appuntamenti disponibili.";
+          contenitore.textContent =
+            "Non ci sono appuntamenti disponibili.";
           return;
         }
+
+        // Ordina gli eventi per data e orario
+        eventi.sort((a, b) =>
+          (a.data + a.ora).localeCompare(b.data + b.ora)
+        );
+
+        // Crea una scheda per ogni evento
         eventi.forEach(evento => {
-          const sede = sedi.find(s => s.id === evento.sede_id);
+
+          // Cerca la sede corrispondente all'evento
+          const sede = sedi.find(s =>
+            s.id === evento.sede_id
+          );
+
           const scheda = document.createElement("article");
           scheda.className = "event-card";
+
           // Immagine dell'evento
           const immagine = document.createElement("img");
           immagine.src = evento.immagine || "";
-          immagine.alt = evento.immagine_alt || evento.titolo || "Immagine dell'evento";
+          immagine.alt =
+            evento.alt || evento.titolo || "Immagine dell'evento";
           immagine.width = 900;
           immagine.height = 600;
           immagine.loading = "lazy";
+
           // Corpo della scheda
           const corpo = document.createElement("div");
           corpo.className = "event-body";
+
           // Formattazione della data
           const data = new Date(evento.data + "T00:00:00");
+
           const dataFormattata = data.toLocaleDateString("it-IT", {
             weekday: "long",
             day: "numeric",
             month: "long"
           });
+
+          // Data, orario e tipologia
           const meta = document.createElement("p");
           meta.className = "event-meta";
+
           meta.textContent =
             dataFormattata + " · " +
-            (evento.orario || "") + " · " +
-            (evento.categoria || "");
+            (evento.ora || "") + " · " +
+            (evento.tipo || "");
+
           // Titolo
           const titolo = document.createElement("h3");
-          titolo.textContent = evento.titolo || "Evento senza titolo";
+          titolo.textContent =
+            evento.titolo || "Evento senza titolo";
+
           // Descrizione
           const descrizione = document.createElement("p");
           descrizione.textContent = evento.descrizione || "";
+
           // Sede
           const luogo = document.createElement("p");
           luogo.className = "event-place";
+
           const etichetta = document.createElement("strong");
           etichetta.textContent = "Sede: ";
+
           luogo.appendChild(etichetta);
+
           if (sede) {
             luogo.append(sede.nome);
+
             if (sede.indirizzo) {
-              luogo.append(document.createElement("br"), sede.indirizzo);
+              luogo.append(
+                document.createElement("br"),
+                sede.indirizzo
+              );
             }
           } else {
             luogo.append("Sede da definire");
           }
+
           // Composizione della scheda
           corpo.append(meta, titolo, descrizione, luogo);
           scheda.append(immagine, corpo);
+
           contenitore.appendChild(scheda);
         });
+
       } catch (errore) {
         contenitore.textContent =
           "Non è stato possibile caricare il programma. Riprova più tardi.";
+
         console.error("Errore nel caricamento:", errore);
       }
     }
+
+    // Avvia il caricamento del programma
     caricaEventi();
+
   </script>
 </body>
 </html>
